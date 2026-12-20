@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Danışır Bakı – qonaqlar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#b5533c;--ok:#2f7d4f;--okbg:#e3f3e9;--bd:#e6ded3}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1815;--card:#262220;--tx:#f1ebe4;--mu:#a39a90;--ac:#e08469;--ok:#6fcf97;--okbg:#1f3a2a;--bd:#3a342f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:max(12px,env(safe-area-inset-top)) 14px 40px;max-width:640px;margin:0 auto}
+h1{font-size:19px;margin:6px 0 10px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
+.tabs button{flex:1;padding:10px 4px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-size:14px}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input{width:100%;padding:13px;font-size:17px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-family:inherit}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-top:8px}
+.row.ok{background:var(--okbg);border-color:var(--ok)}
+.no{width:34px;color:var(--mu);font-size:13px;text-align:right}
+.n{flex:1}
+.t{font-size:12px;color:var(--mu)}
+.b{border:0;border-radius:8px;padding:10px 13px;font-size:14px;background:var(--ok);color:#fff}
+.b.g{background:transparent;color:var(--mu);border:1px solid var(--bd)}
+.b.a{background:var(--ac)}
+.stat{display:flex;gap:8px;margin:4px 0 8px}
+.stat div{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--mu)}
+.stat b{display:block;font-size:22px;color:var(--tx)}
+.mu{color:var(--mu);font-size:14px;margin:10px 0}
+.sec{display:none}.sec.on{display:block}
+.gap{display:flex;gap:8px;margin-top:8px}
+</style>
+</head>
+<body>
+<h1>“Danışır Bakı” – qonaqlar <span id="live" style="font-size:12px;color:var(--mu);font-weight:400"></span></h1>
+<div class="tabs" id="tabs"></div>
+
+<div class="sec" id="s0">
+  <input id="q" placeholder="Ad, soyad və ya nömrə yaz…" autocomplete="off">
+  <div id="res"></div>
+</div>
+<div class="sec" id="s1">
+  <div class="stat"><div><b id="c1">0</b>gələn</div><div><b id="c2">0</b>gəlməyən</div><div><b id="c3">0</b>əlavə gələn</div></div>
+  <div id="arr"></div>
+  <div class="gap"><button class="b g" id="rst">Hamısını sıfırla</button></div>
+</div>
+<div class="sec" id="s2">
+  <p class="mu">Siyahıda olmayan, gəlmə ehtimalı olan qonaqlar. “Gəldi” basanda təsdiqlənir.</p>
+  <div class="gap"><input id="xn" placeholder="Ad Soyad"><button class="b a" id="xa">Əlavə</button></div>
+  <div id="ext"></div>
+</div>
+
+<script>
+var RAW=["Alisa Ukalayeva","Nurqayana xanım","Ayla Allahverdiyeva","Jalə Əliyeva","Maya İbişova","Sara Babazadə","Murad Mustafazadə","Emin Cavadov","Etibar Qarayev","Uğur Mütəllimov","Aysu Poladzadə","Nicat Kərimov","Elvin Sadıqov","Fatimə Əliyeva","Finalə Bəxtiyarqızı","Fidan Manafova","Elvira Sultanova","Nəzrin Əkbərli","Azimə Aydınova","Şəbnəm Axundova","Nilufər Yusifli","Gülkan Cəlilov","Vahid Əsədov","Kamran Abayev","Ataş","Sahib Abbasov",
+"Cəmilə Vəliyeva","Cavanşir Məmiyev","Əli Əzimov","Fərəh Şəkərli","Leyla Mahmudova","Xəyal Əliyev","Ruslana Həsənova","Aynur Najafova","Onur Aşurlu","Leman Isfendiyarova (videoqraf)","Sebine Eliyeva (dost)",
+"AYDIN ISRAFIL","Gulsum Hummatova","Togrul Nook","Nazli Nook","Feride Hande Batmaz","Yusuf Koşar","Elçin Tağıyev","Sona Məmmədzadə","İlahə Məhərrəmova","Lətif İsmayıllı","Səma Abbaszadə","Nazrin Memmedova","Fidan Həsənova","Natiq Kələntərli","Aygun Rehimova","Nazanin Javadova","Jamila Huseynova","Cavanşir Məmiyev","Elvina Abdulqayeva","Enira Abdullayeva","Əli Qəniyev","Fatimə Hüseynova","Göyərçin xanım","İlahə Hüseynova",
+"Kaira Əlizadə","Mahmud Hüseynov","Nərgiz Bayramova","Selcan İbişova","Teymur Salamzadə","Uğur Əsgərov","Orxan Aslanov+ Ansara","Shahsayağı","Narmina Hasanly","Rufat Hasanov","Alamdar Manafov","Asolia","Elchin","DJ Fateh","Seyrana","Bəhruz Əsgərov","Lalaleya","Felix","Səma Abiyeva","Fuad Cherniy","Nigar Kalbiyeva","Abbas Fetullayev","Aytac Muxtarzadə","Rövşən Allahverdiyev","Rauf Gulamaliyev","Nigar Xəlilova","Victoria R","Şeyda Məmmədzadə","Asmet Muxtarzadə","Aida McPherson","Leyla haniff","Nüşabə Gandil","Günel Tanbay","Nigar Seyid",
+"Alla","Naka Kasimova","Rizvan","Leyla Aliyeva","İbrahim Babayev","Emil Axundov","Cahangir Səlimxanov","Nərmin Xankişiyeva","Gudret Gurban","Baylar","Aygun Hajili","Vusal Huseynli","Günəş Abuşova","Ravan Bagirov","Fidan Jafarova","Shahla Mammadova","Sitara İbrahimbeyli","Samira Sefi","Sayat Dossybayev","Nicat Bakhsheliyev","Lyubov Guturova","Zeyna","Snigarochka","Anara Zakirli","NigarArchitect","Bahram Bagirzade","Hanum Aziz","Naila Aliyeva","Катаржина Коч","Tatyanadolivets","Jamilya Khuseynova","Farida Sheyk","Jale","Nezrin Memmedova",
+"Amil Zeynallov","Hajar Abilova","Ramin Ismayilov","Farida Poladova","Nuranə Quliyeva","Aynurə Süleymanova","Fidan Cəfərova","Aylin Heydərova","Aytən Ağayeva","Şəhla Abdullayeva","Təranə Sadıqova +2","Ulya Mansurova","Gunay Orucova","Kseniya Shirin +1","Yagub  Allahverdiyev","Günel İbrahimova","Leyla Əkbərova","Ruslan Nuriyev","Kamal Rehimli","Sabina Rahimzadeh","Emil Abdullayev","Tərlan Məmmədli","Bəyazid Əkbərsoy","Fərid Əsgərli","İsmayıl İsmayıllı","Diana hajiyeva","Anara Zakirli","Taliya Mammadova","Yaradici merkez 5 nefer numayende","Husseyib Aliyev","Nergiz ve 2 ovladi","Taleh Nəbiyev","Yusif Nəbiyev","Sabina abidova",
+"Diana Hajiyeva +2","Amil Zeynalov","Metanet Quluzade","Akif Cəbrayılov +2","Allahyarova Rovshana ( chevre)","Şəhla Məmmədova ( chevre)","Rahima Haciyeva","Aydan Fatullayeva","Fezzybt","Aysel Cabbarova ( chevre)","Sokolova Orxideya","Ulviyye İsmayilova","Kamran Əzimov Mobilograf","Aysel Cabbarova Mobilograf","Sabina Abidova Mobilograf","Emil Gozelov Mobilograf","Lalə Əliyeva Mobilograf","Suzanna Way Mobilograf","Zeynal Xalilov Mobilograf","Lesya Mobilograf","Sabit Məmmədov ( chevre)","Zaur İsayev Mobilograph"];
+var L=RAW.map(function(n,i){return{no:i+1,name:n}});
+var DB="PASTE_FIREBASE_URL_HERE";
+DB=DB.replace(/\/+$/,"");
+var shared=/^https:\/\//.test(DB);
+var KEY="dbaki-v1",S={a:{},x:[]},pending=0,last="";
+if(!shared){try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function norm(s){return String(s).toLowerCase().replace(/ə/g,"e").replace(/ı/g,"i").replace(/i̇/g,"i").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ç/g,"c").replace(/ğ/g,"g").trim()}
+function hm(t){return new Date(t).toLocaleTimeString("az",{hour:"2-digit",minute:"2-digit"})}
+function setLive(t,ok){var l=$("live");l.textContent="● "+t;l.style.color=ok?"var(--ok)":"var(--mu)"}
+function api(m,p,b){return fetch(DB+"/dbaki"+p+".json",{method:m,body:b===undefined?undefined:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function save(){if(!shared){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}
+function w(p){
+  if(!shared){save();return}
+  pending++;setLive("saxlanır…",0);
+  p.then(function(){},function(){setLive("xəta: internet yoxdur?",0)}).then(function(){pending--;if(!pending)pull()});
+}
+function pull(){
+  if(!shared||pending)return;
+  api("GET","").then(function(d){
+    if(pending)return;
+    d=d||{};var str=JSON.stringify(d);setLive("canlı",1);
+    if(str===last)return;last=str;
+    S.a=d.a||{};
+    S.x=Object.keys(d.x||{}).sort().map(function(k){return{id:k,name:String(d.x[k].name||""),t:+d.x[k].t||0}});
+    render();
+  }).catch(function(){setLive("bağlantı yoxdur",0)});
+}
+var NM=["Qeydiyyat","Gələnlər","Ehtimal"],cur=0;
+function tabs(){
+  $("tabs").innerHTML=NM.map(function(n,i){return '<button class="'+(i==cur?"on":"")+'" data-i="'+i+'">'+n+'</button>'}).join("");
+  for(var i=0;i<3;i++)$("s"+i).className="sec"+(i==cur?" on":"");
+}
+$("tabs").onclick=function(e){var i=e.target.getAttribute("data-i");if(i!==null){cur=+i;tabs();render()}};
+function row(no,name,t,btn,ok){
+  return '<div class="row'+(ok?" ok":"")+'"><div class="no">'+(no||"")+'</div><div class="n">'+esc(name)+(ok?'<div class="t">✓ təsdiqləndi '+hm(t)+'</div>':'')+'</div>'+btn+'</div>';
+}
+function render(){
+  var q=norm($("q").value);
+  var list=L.filter(function(g){return !q||norm(g.name).indexOf(q)>-1||String(g.no)===q});
+  $("res").innerHTML=list.length?list.map(function(g){var t=S.a[g.no];return row(g.no,g.name,t,'<button class="b'+(t?' g':'')+'" data-t="'+g.no+'">'+(t?"Geri al":"✓ Gəldi")+'</button>',t)}).join(""):'<p class="mu">Tapılmadı. “Ehtimal” bölməsindən əlavə edə bilərsən.</p>';
+  var a=L.filter(function(g){return S.a[g.no]});
+  var xa=S.x.filter(function(g){return g.t});
+  var all=a.map(function(g){return{k:"m",id:g.no,no:g.no,name:g.name,t:S.a[g.no]}}).concat(xa.map(function(g){return{k:"x",id:g.id,no:"+",name:g.name,t:g.t}})).sort(function(x,y){return y.t-x.t});
+  $("c1").textContent=a.length;$("c2").textContent=L.length-a.length;$("c3").textContent=xa.length;
+  $("arr").innerHTML=all.length?all.map(function(g){return row(g.no,g.name,g.t,'<button class="b g" data-k="'+g.k+'" data-t="'+g.id+'">Geri al</button>',1)}).join(""):'<p class="mu">Hələ heç kim gəlməyib.</p>';
+  $("ext").innerHTML=S.x.length?S.x.map(function(g){return row("",g.name,g.t,g.t?'<button class="b g" data-k="x" data-t="'+g.id+'">Geri al</button>':'<button class="b" data-k="x" data-t="'+g.id+'">Gəldi</button><button class="b g" data-d="'+g.id+'">✕</button>',g.t)}).join(""):'<p class="mu">Siyahı boşdur.</p>';
+}
+function tog(e){
+  var id=e.target.getAttribute("data-t"),k=e.target.getAttribute("data-k"),d=e.target.getAttribute("data-d");
+  if(d){S.x=S.x.filter(function(g){return g.id!=d});render();w(shared?api("DELETE","/x/"+d):0)}
+  else if(id){
+    if(k=="x"){var g=S.x.filter(function(z){return z.id==id})[0];if(!g)return;g.t=g.t?0:Date.now();render();w(shared?api("PATCH","/x/"+id,{t:g.t}):0)}
+    else if(S.a[id]){delete S.a[id];render();w(shared?api("DELETE","/a/"+id):0)}
+    else{var t=Date.now();S.a[id]=t;render();w(shared?api("PUT","/a/"+id,t):0)}
+  }
+}
+$("res").onclick=$("arr").onclick=$("ext").onclick=tog;
+$("q").oninput=render;
+$("xa").onclick=function(){
+  var v=$("xn").value.trim();if(!v)return;
+  var id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  S.x.push({id:id,name:v,t:0});$("xn").value="";render();w(shared?api("PUT","/x/"+id,{name:v,t:0}):0);
+};
+var armed=false;
+$("rst").onclick=function(){
+  if(!armed){armed=true;$("rst").textContent="Əminsən? Bir də bas";setTimeout(function(){armed=false;$("rst").textContent="Hamısını sıfırla"},3500);return}
+  armed=false;$("rst").textContent="Hamısını sıfırla";
+  S.a={};S.x.forEach(function(g){g.t=0});render();
+  if(shared){w(api("DELETE","/a"));S.x.forEach(function(g){w(api("PATCH","/x/"+g.id,{t:0}))})}
+};
+if(shared){setLive("qoşulur…",0);pull();setInterval(pull,2500)}
+else{setLive("ortaq deyil (yalnız bu telefon)",0)}
+tabs();render();
+</script>
+</body>
+</html>
