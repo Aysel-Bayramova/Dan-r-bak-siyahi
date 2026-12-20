@@ -35,7 +35,7 @@ input{width:100%;padding:13px;font-size:17px;border:1px solid var(--bd);border-r
 <div class="tabs" id="tabs"></div>
 
 <div class="sec" id="s0">
-  <input id="q" placeholder="Ad, soyad və ya nömrə yaz…" autocomplete="off">
+  <input id="q" placeholder="Ad, soyad və ya nömrə yaz (B12 – ikinci siyahı)…" autocomplete="off">
   <div id="res"></div>
 </div>
 <div class="sec" id="s1">
@@ -57,7 +57,8 @@ var RAW=["Alisa Ukalayeva","Nurqayana xanım","Ayla Allahverdiyeva","Jalə Əliy
 "Alla","Naka Kasimova","Rizvan","Leyla Aliyeva","İbrahim Babayev","Emil Axundov","Cahangir Səlimxanov","Nərmin Xankişiyeva","Gudret Gurban","Baylar","Aygun Hajili","Vusal Huseynli","Günəş Abuşova","Ravan Bagirov","Fidan Jafarova","Shahla Mammadova","Sitara İbrahimbeyli","Samira Sefi","Sayat Dossybayev","Nicat Bakhsheliyev","Lyubov Guturova","Zeyna","Snigarochka","Anara Zakirli","NigarArchitect","Bahram Bagirzade","Hanum Aziz","Naila Aliyeva","Катаржина Коч","Tatyanadolivets","Jamilya Khuseynova","Farida Sheyk","Jale","Nezrin Memmedova",
 "Amil Zeynallov","Hajar Abilova","Ramin Ismayilov","Farida Poladova","Nuranə Quliyeva","Aynurə Süleymanova","Fidan Cəfərova","Aylin Heydərova","Aytən Ağayeva","Şəhla Abdullayeva","Təranə Sadıqova +2","Ulya Mansurova","Gunay Orucova","Kseniya Shirin +1","Yagub  Allahverdiyev","Günel İbrahimova","Leyla Əkbərova","Ruslan Nuriyev","Kamal Rehimli","Sabina Rahimzadeh","Emil Abdullayev","Tərlan Məmmədli","Bəyazid Əkbərsoy","Fərid Əsgərli","İsmayıl İsmayıllı","Diana hajiyeva","Anara Zakirli","Taliya Mammadova","Yaradici merkez 5 nefer numayende","Husseyib Aliyev","Nergiz ve 2 ovladi","Taleh Nəbiyev","Yusif Nəbiyev","Sabina abidova",
 "Diana Hajiyeva +2","Amil Zeynalov","Metanet Quluzade","Akif Cəbrayılov +2","Allahyarova Rovshana ( chevre)","Şəhla Məmmədova ( chevre)","Rahima Haciyeva","Aydan Fatullayeva","Fezzybt","Aysel Cabbarova ( chevre)","Sokolova Orxideya","Ulviyye İsmayilova","Kamran Əzimov Mobilograf","Aysel Cabbarova Mobilograf","Sabina Abidova Mobilograf","Emil Gozelov Mobilograf","Lalə Əliyeva Mobilograf","Suzanna Way Mobilograf","Zeynal Xalilov Mobilograf","Lesya Mobilograf","Sabit Məmmədov ( chevre)","Zaur İsayev Mobilograph"];
-var L=RAW.map(function(n,i){return{no:i+1,name:n}});
+var RAWB=["Bəhrəm Miriyev","Murad Məmmədov","Fərid Sultanli","Musa Rehimov","Aslan Əmirli","Samir Cəfərov","Sahbazova Gunay","Vuqar Tahirov","Rusif Miraliyev","Elirza Abbasov","Səadət Həsrətli","İlahe Meherrrmova","Mirtahib Kərimov","Xurşud Rüstəmova","Agasiyeva Nermin","Javadova Nubar","Fəxri Nəbiyev","Sabit Mammadov","Левченко Анастасия","Nigar Dadasheva","Nicat Veliyev","Leyla Musayeva","Abdullayeva Seadet","Abdullayev Tamerlan","Мехрибан Тагиева","Чинара Тагиева","İlfana Panahova","Miraliyeva Cemile","Lyaman Memmedova","Ülvi Karimli","Anar Salamov +4","Pərvin Qorçu +2","Oljay Bayramov +3","Nizami Ahmadov","Fatima Pirimova","Naila Mammadli","Inji Mirzayeva","Lala Mirzayeva","Malak Topchu","Aynurə Əzizova","Əfqan Əziz","Nail Ramazanov","Elvin Juvarov","Fatima Ali","Seymur Memmedov","Ceyran Memmedova","Orxan Nariman","Aysha Muxtasimi","Shahveren Mustafayev","Erkin Zeynalov","Seadet Axundova","Cavid Axundov","Hasan Mamedzade","Nisa Zeynalli","Ceyran Manafova","Senuber Qafarova","Baxishli Seymur","Agayeva Hamida","Gulmamadova Metanat","Aysel Həsənova","Sənən Quluzadə","Səidə Mirzəyeva","Umay Abdullayeva","Səid Xankişiyev","Fidan Feracullayeva","Aysel Guluzade","Idris Guluzade","Royal Aliyev","Behtiyar Mammadov","Samir Ismailov","Əhmədov Samir","Abdullayev Rüstəm","Qurbanlı Anar","Vüsal manafov","Zeynalov Fərrux","Aygun Baxsiyeva","Roza Aliyeva","Ayaz İbrahimli","Nermin Memmedova","Cəmilə Məmmədova","Melisa Asadli","Rəşad Rəcəbli","Rəvanə Əsgərova","Fikret Zeynalli","Diana Qasimova","Zarina Hesenova","Elvin Hesenov","Yevgeniy Obuxovskiy","Xəyal Əhmədov","Mədinə Əhmədova","İlqarə Talıbova","Simge Avcuoglu","Elina Velizade","Leyla Surxayzadə","Cəmil Əlisgəndərov","Həsənzadə Mədinə","Həsənli Xədicə","Elcin Nərimanov","Nazrin Mamedova","Kamil Abdullayev","Hüseyn Rzazadə","Elgiz Məmmədli","Fərrux Əliyev","Aysel Abdullayeva","Məcidli Nuranə","Fərqanə Nəzərli","Tünzalə Zeynallı","Zülfiyyə Məmmədova","Xəyalə Heydərova","Zəhra Abdulqədirova","Leylaxanım Qədirova","Nilufər Abdullazadə","Alsu Həsənova","Validə Babayeva","Cənnət Balayeva","İlahə Əskərova","Bilal Hüseynov","Dəniz Hüseynova","Əli Əliheydərov","Fərmayıl Hacıyev","Nigar Babayeva","Tural Hüseyn","Elman Rustamli","Elxan Hesenov","Faruk Sadiqov"];
+var L=RAW.map(function(n,i){return{key:""+(i+1),no:""+(i+1),name:n}}).concat(RAWB.map(function(n,i){return{key:"b"+(i+1),no:"B"+(i+1),name:n}}));
 var DB="PASTE_FIREBASE_URL_HERE";
 DB=DB.replace(/\/+$/,"");
 var shared=/^https:\/\//.test(DB);
@@ -97,11 +98,11 @@ function row(no,name,t,btn,ok){
 }
 function render(){
   var q=norm($("q").value);
-  var list=L.filter(function(g){return !q||norm(g.name).indexOf(q)>-1||String(g.no)===q});
-  $("res").innerHTML=list.length?list.map(function(g){var t=S.a[g.no];return row(g.no,g.name,t,'<button class="b'+(t?' g':'')+'" data-t="'+g.no+'">'+(t?"Geri al":"✓ Gəldi")+'</button>',t)}).join(""):'<p class="mu">Tapılmadı. “Ehtimal” bölməsindən əlavə edə bilərsən.</p>';
-  var a=L.filter(function(g){return S.a[g.no]});
+  var list=L.filter(function(g){return !q||norm(g.name).indexOf(q)>-1||norm(g.no)===q});
+  $("res").innerHTML=list.length?list.map(function(g){var t=S.a[g.key];return row(g.no,g.name,t,'<button class="b'+(t?' g':'')+'" data-t="'+g.key+'">'+(t?"Geri al":"✓ Gəldi")+'</button>',t)}).join(""):'<p class="mu">Tapılmadı. “Ehtimal” bölməsindən əlavə edə bilərsən.</p>';
+  var a=L.filter(function(g){return S.a[g.key]});
   var xa=S.x.filter(function(g){return g.t});
-  var all=a.map(function(g){return{k:"m",id:g.no,no:g.no,name:g.name,t:S.a[g.no]}}).concat(xa.map(function(g){return{k:"x",id:g.id,no:"+",name:g.name,t:g.t}})).sort(function(x,y){return y.t-x.t});
+  var all=a.map(function(g){return{k:"m",id:g.key,no:g.no,name:g.name,t:S.a[g.key]}}).concat(xa.map(function(g){return{k:"x",id:g.id,no:"+",name:g.name,t:g.t}})).sort(function(x,y){return y.t-x.t});
   $("c1").textContent=a.length;$("c2").textContent=L.length-a.length;$("c3").textContent=xa.length;
   $("arr").innerHTML=all.length?all.map(function(g){return row(g.no,g.name,g.t,'<button class="b g" data-k="'+g.k+'" data-t="'+g.id+'">Geri al</button>',1)}).join(""):'<p class="mu">Hələ heç kim gəlməyib.</p>';
   $("ext").innerHTML=S.x.length?S.x.map(function(g){return row("",g.name,g.t,g.t?'<button class="b g" data-k="x" data-t="'+g.id+'">Geri al</button>':'<button class="b" data-k="x" data-t="'+g.id+'">Gəldi</button><button class="b g" data-d="'+g.id+'">✕</button>',g.t)}).join(""):'<p class="mu">Siyahı boşdur.</p>';
